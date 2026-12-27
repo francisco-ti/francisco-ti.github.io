@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfólio do Francisco</title>
+<meta name="claude:search" content="Portfólio pessoal de um profissional de TI, em português, ainda com espaços de exemplo para preencher. A rolagem conduz uma câmera por um mundo 3D: corredor de servidores vermelho, placa de circuito azul, maquete em linhas e um globo amarelo. Tem menu fixo, projetos, linguagens, trajetória, contato e um editor que deforma o mundo com código ao vivo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<canvas id="cena" aria-hidden="true"></canvas>
+<nav class="menu" aria-label="Principal">
+  <a href="#inicio">Francisco</a>
+  <ul id="topicos">
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#linguagens">Linguagens</a></li>
+    <li><a href="#trajetoria">Trajetória</a></li>
+    <li><a href="#dentro">Por dentro</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li class="marca" aria-hidden="true"></li>
+  </ul>
+  <span class="andamento" aria-hidden="true"></span>
+</nav>
+<main>
+  <header class="capa" id="inicio">
+    <h1>Francisco</h1>
+    <div><p>Profissional de TI. Role a página para entrar no servidor. Clique no cenário para enviar um pulso.</p>
+    <a class="botao" href="#projetos">Ver projetos</a></div>
+  </header>
+  <section id="projetos"><div class="abre"><h2>Projetos</h2></div><div id="lista-projetos"></div></section>
+  <section id="linguagens"><h2>Linguagens e ferramentas</h2><ul class="idiomas" id="lista-linguagens"></ul></section>
+  <section id="trajetoria"><h2>Trajetória</h2><div id="lista-trajetoria"></div></section>
+  <section id="dentro"><div class="oficina">
+    <h2>Este site por dentro</h2>
+    <p>Este é o mundo que você acabou de atravessar, visto de fora. Não há vídeo nem modelo 3D pronto: a geometria nasce em JavaScript, com Three.js, e os shaders rodam na sua placa de vídeo. Só o contorno dos continentes vem de um mapa público. Mude a função abaixo e ele se deforma na hora.</p>
+    <div class="editor">
+      <label for="codigo">vec3 mundo(vec3 p, float t)</label>
+      <textarea id="codigo" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <output id="aviso" for="codigo"></output>
+    </div>
+    <div class="grupo" id="modelos" role="group" aria-label="Deformações prontas"></div>
+    <dl class="medidas">
+      <div><dt>quadros por segundo</dt><dd id="m-fps">0</dd></div>
+      <div><dt>triângulos por quadro</dt><dd id="m-tri">0</dd></div>
+      <div><dt>chamadas de desenho</dt><dd id="m-cham">0</dd></div>
+      <div><dt>imagens usadas</dt><dd>0</dd></div>
+    </dl>
+    <div class="grupo"><button id="solido" aria-pressed="false">Ver sólido</button><button id="pausa" aria-pressed="false">Pausar movimento</button></div>
+  </div></section>
+  <section id="contato"><h2>Contato</h2><ul id="lista-contato"></ul></section>
+</main>
+<script src="conteudo.js"></script><script src="pagina.js"></script>
+<script src="three.min.js"></script><script src="terra.js"></script><script src="cena.js"></script>
+</body></html>
