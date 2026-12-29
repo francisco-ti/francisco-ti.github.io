@@ -2,7 +2,7 @@
      z   20 a -112  corredor de servidores
      z -140 a -290  placa de circuito
      z -480         globo
-   A rolagem escolhe um ponto do caminho da câmera (ver CAMINHO). */
+   A rolagem escolhe um ponto do caminho da câmera (ver CAMINHO_CASA). */
 {
 const $ = id => document.getElementById(id), T = THREE;
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,14 +20,14 @@ const entre = (a, b) => a + (b - a) * acaso();
 const cor = h => new T.Color().setRGB((h >> 16) / 255, (h >> 8 & 255) / 255, (h & 255) / 255);
 
 /* ---------- shaders ---------- */
-const U = { uT: { value: 0 }, uFundo: { value: cor(0xd92b12) }, uTinta: { value: cor(0x160403) }, uTexto: { value: cor(0xffffff) },
+const U = { uT: { value: 0 }, uFundo: { value: cor(0xd92b12) }, uTinta: { value: cor(0x160403) }, uNeon: { value: cor(0xffe45c) }, uClaro: { value: cor(0xffffff) }, uChuva: { value: cor(0xffe226) }, uSombra: { value: cor(0x1b1302) }, uFace: { value: cor(0x0c5a2b) }, uLetras: { value: null },
   uNevoa: { value: .02 }, uLinha: { value: 0 }, uForca: { value: 1 }, uPulso: { value: new T.Vector4(0, 0, 0, 99) },
   uFoco: { value: new T.Vector4() }, uTam: { value: 1 } };
-const COMUM = `uniform float uT,uNevoa,uLinha,uForca,uTam;uniform vec3 uFundo,uTinta,uTexto;uniform vec4 uPulso,uFoco;
-const vec3 CABO=vec3(1.,.824,.122);
+const COMUM = `uniform float uT,uNevoa,uLinha,uForca,uTam;uniform vec3 uFundo,uTinta,uFace,uNeon,uClaro;uniform vec4 uPulso,uFoco;
+
 float acaso(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}`;
 const FIM = `vec3 acabar(vec3 c,vec3 p){float d=distance(p,cameraPosition);
-  float r=distance(p,uPulso.xyz)-uPulso.w*46.;c=mix(c,vec3(1.),exp(-r*r*.12)*max(0.,1.-uPulso.w*.55)*(1.-uLinha*.6));
+  float r=distance(p,uPulso.xyz)-uPulso.w*46.;c=mix(c,uClaro,exp(-r*r*.12)*max(0.,1.-uPulso.w*.55)*(1.-uLinha*.6));
   return mix(c,uFundo,1.-exp(-pow(d*uNevoa,2.)));}`;
 let corpo = 'return p;';
 const vertice = principal => COMUM + `\nvec3 mundo(vec3 p,float t){\n${corpo}\n}\nvec3 dobrar(vec3 p){return mix(p,mundo(p,uT),uForca);}\n` + principal;
@@ -80,27 +80,28 @@ caixa(0, .8, -268, 24, 1.8, 24, 2); caixa(0, 2.5, -268, 17, 1.8, 17, 2); caixa(0
     if(a.w>.5&&uLinha>.02)gl_Position=vec4(2.,2.,2.,1.);}`,
   `varying vec4 vA;varying vec3 vN,vP,vL,vS;varying vec2 vUv2;
     void main(){vec3 n=abs(vN);float topo=step(.5,n.y),lado=step(.5,n.x);
-    vec3 c=mix(uTinta,uFundo,topo*.5+lado*.05+(1.-topo)*(1.-lado)*.24);
+    vec3 c=mix(uTinta,uFace,topo*.5+lado*.05+(1.-topo)*(1.-lado)*.24);
     if(vA.x>.5&&vA.x<1.5&&lado>.5){ // frente do rack: 24 gavetas
       vec2 q=vec2(vL.z+.5,vL.y+.5);float fl=q.y*24.,id=floor(fl),fy=fract(fl);float s=acaso(vec2(id,vA.y*91.));
       float nit=1.-smoothstep(.12,.55,fwidth(fl));
-      c=mix(c,uFundo,.16*step(.1,fy)*step(.06,q.x)*step(q.x,.94)*(.5+s));
+      c=mix(c,uFace,.2*step(.1,fy)*step(.06,q.x)*step(q.x,.94)*(.5+s));
       if(q.x>.07&&q.x<.93&&s>.24){float cols=s>.62?22.:9.,fx=q.x*cols,ix=floor(fx);float h=acaso(vec2(ix+id*7.,vA.y*37.+id));
         float ponto=step(.28,fract(fx))*step(fract(fx),.78)*step(.32,fy)*step(fy,.72);
         float pisca=step(.42,h)*(.35+.65*step(0.,sin(uT*(1.5+h*9.)+h*90.)));
-        vec3 l=h>.93?CABO:vec3(1.);c=mix(c,l,mix(.1,ponto,nit)*pisca);}
+        vec3 l=h>.9?uClaro:uNeon*(.45+.55*fract(h*7.));c=mix(c,l,mix(.1,ponto,nit)*pisca);}
       else if(q.x>.12&&q.x<.88)c=mix(c,uTinta,step(.5,fract(q.x*60.))*.7*nit);
     }
     if(vA.x>1.5&&vA.x<2.5){float f=0.;if(vA.z>-.5){int g=int(vA.z+.5);f=g==0?uFoco.x:g==1?uFoco.y:g==2?uFoco.z:uFoco.w;}
       vec2 b=(.5-abs(vUv2-.5))*(topo>.5?vS.xz:vec2(lado>.5?vS.z:vS.x,vS.y));
-      if(topo>.5){c=mix(c,vec3(1.),f*.8);float m=min(b.x,b.y),w=fwidth(m);c=mix(c,uTinta,(1.-smoothstep(.04,.04+w,abs(m-.28)))*.8);
+      if(topo>.5){c=mix(c,uNeon,f*.8);float m=min(b.x,b.y),w=fwidth(m);c=mix(c,uTinta,(1.-smoothstep(.04,.04+w,abs(m-.28)))*.8);
         c=mix(c,uTinta,1.-smoothstep(.12,.12+w,length(vL.xz*vS.xz+vS.xz*.5-.6)));}
-      else {float u=vUv2.x*(lado>.5?vS.z:vS.x)*3.;c=mix(c,vec3(1.),step(.55,fract(u))*step(vP.y,.45)*.75*(1.-smoothstep(.2,.7,fwidth(u))));
+      else {float u=vUv2.x*(lado>.5?vS.z:vS.x)*3.;c=mix(c,uNeon,step(.55,fract(u))*step(vP.y,.45)*.5*(1.-smoothstep(.2,.7,fwidth(u))));
         float jy=vL.y*vS.y*2.5,j=step(.6,fract(jy))*step(.3,fract(u*.7))*step(.62,acaso(vec2(floor(jy),floor(u*.7)+vA.y*50.)));
-        c=mix(c,vec3(1.),j*.8*step(1.8,vS.y)*(1.-smoothstep(.2,.7,fwidth(jy))));}}
-    if(vA.x>2.5)c=mix(vec3(1.),uFundo,vA.w*.45);
+        c=mix(c,uNeon,j*.85*step(1.8,vS.y)*(1.-smoothstep(.2,.7,fwidth(jy))));}}
+    if(vA.x>2.5)c=mix(uClaro,uFundo,vA.w*.45);
     vec2 e=min(vUv2,1.-vUv2)/max(fwidth(vUv2),1e-5);float borda=1.-smoothstep(.6,1.6,min(e.x,e.y));
-    c=mix(c,mix(uFundo*(1.+topo*.55),vec3(1.),borda*.9),uLinha);
+    c=mix(c,uNeon,borda*.6*(1.-smoothstep(.02,.16,max(fwidth(vUv2.x),fwidth(vUv2.y)))));
+    c=mix(c,mix(uFundo*(1.+topo*1.6),uNeon,borda*.85),uLinha);
     gl_FragColor=vec4(acabar(c,vP),1.);}`, { side: T.DoubleSide });
   const malha = new T.InstancedMesh(g, mat, caixas.length), M = new T.Matrix4();
   caixas.forEach((c, i) => { const [x, y, z, sx, sy, sz] = c.m; M.makeScale(sx, sy, sz).setPosition(x, y, z); malha.setMatrixAt(i, M); a.set(c.a, i * 4); });
@@ -111,7 +112,7 @@ caixa(0, .8, -268, 24, 1.8, 24, 2); caixa(0, 2.5, -268, 17, 1.8, 17, 2); caixa(0
   const g = new T.PlaneGeometry(56, 136, 28, 68).rotateX(-Math.PI / 2).translate(0, 0, -46);
   const m = new T.Mesh(g, material(`varying vec3 vP,vO;void main(){vec3 p=position;vO=p;p=dobrar(p);vP=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
   `varying vec3 vP,vO;void main(){vec2 q=vO.xz/2.,d=fwidth(q),b=.5-abs(fract(q)-.5);float l=1.-min(smoothstep(0.,d.x*1.5+.012,b.x),smoothstep(0.,d.y*1.5+.012,b.y));
-    float som=1.-clamp(max(d.x,d.y)*2.,0.,1.);vec3 c=mix(mix(uTinta,uFundo,.34),uTinta,l*som*.7);c=mix(c,mix(uFundo,vec3(1.),l*som*.25),uLinha);
+    float som=1.-clamp(max(d.x,d.y)*2.,0.,1.);vec3 c=mix(mix(uTinta,uFace,.16),uNeon,l*som*.3);c=mix(c,mix(uFundo,uNeon,l*som*.25),uLinha);
     gl_FragColor=vec4(acabar(c,vP),mix(.74,1.,uLinha));}`, { transparent: true }));
   m.frustumCulled = false; m.renderOrder = 1; cena.add(m);
 }
@@ -120,9 +121,9 @@ caixa(0, .8, -268, 24, 1.8, 24, 2); caixa(0, 2.5, -268, 17, 1.8, 17, 2); caixa(0
 // cada vértice guarda c = (comprimento, semente, tipo)
 const VFIO = `attribute vec3 c;varying vec3 vC,vP;void main(){vC=c;vec4 p=modelMatrix*vec4(position,1.);p.xyz=dobrar(p.xyz);vP=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`;
 const FFIO = `varying vec3 vC,vP;void main(){float f=fract((vC.x-uT*(9.+vC.y*16.))/(24.+vC.y*30.)+vC.y*7.);
-  float p=smoothstep(.8,.99,f)*step(f,.995);vec3 b=vC.z<.5?mix(uFundo,vec3(1.),.42):vC.z<1.5?uTinta:vC.z<2.5?CABO:vec3(1.);
-  vec3 q=vC.z<.5?mix(vec3(1.),CABO,step(.6,vC.y)):vC.z<1.5?vec3(1.):vC.z<2.5?vec3(1.):CABO;
-  vec3 c=mix(b,q,p);c=mix(c,mix(vec3(.55),CABO,p),uLinha);gl_FragColor=vec4(acabar(c,vP),1.);}`;
+  float p=smoothstep(.8,.99,f)*step(f,.995);vec3 b=vC.z<.5?mix(uFace,uNeon,.28):vC.z<1.5?uNeon*.75:vC.z<2.5?uNeon*.6:uFace;
+  vec3 q=uClaro;
+  vec3 c=mix(b,q,p);c=mix(c,mix(uNeon*.5,uClaro,p),uLinha);gl_FragColor=vec4(acabar(c,vP),1.);}`;
 const juntar = lista => {
   const pos = [], c = [], idx = [];
   for (const g of lista) { const o = pos.length / 3; pos.push(...g.pos); c.push(...g.c); for (const i of g.idx) idx.push(i + o); }
@@ -167,13 +168,13 @@ const naEsfera = (lat, lon, r = RAIO) => { const a = lat * Math.PI / 180, b = lo
 {
   const esfera = new T.Mesh(new T.SphereGeometry(RAIO - .3, 64, 40), material(
     `varying vec3 vN,vP;void main(){vN=normalize(mat3(modelMatrix)*normal);vec4 p=modelMatrix*vec4(position,1.);p.xyz=dobrar(p.xyz);vP=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
-    `varying vec3 vN,vP;void main(){float l=dot(vN,normalize(vec3(-.5,.6,.62)));vec3 c=mix(uFundo*vec3(.98,.78,.6),mix(uFundo,vec3(1.),.42),smoothstep(-.25,.95,l));gl_FragColor=vec4(acabar(mix(c,uFundo*1.4,uLinha),vP),1.);}`));
+    `varying vec3 vN,vP;void main(){float l=dot(vN,normalize(vec3(-.5,.6,.62)));vec3 c=mix(uTinta,uFace*.55,smoothstep(-.25,.95,l));float b=1.-max(dot(vN,normalize(cameraPosition-vP)),0.);c+=uNeon*pow(b,3.5)*.7;gl_FragColor=vec4(acabar(mix(c,uFundo*1.4,uLinha),vP),1.);}`));
   const pos = []; let i = 0; const N = 11000;
   for (const d of TERRA.split(' ')) { i += parseInt(d, 36); pos.push(...naEsfera(Math.asin(1 - 2 * (i + .5) / N) * 180 / Math.PI, (i * 137.50776405) % 360 - 180)); }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
   const pontos = new T.Points(g, material(
     `varying vec3 vP;void main(){vec4 p=modelMatrix*vec4(position,1.);p.xyz=dobrar(p.xyz);vP=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;gl_PointSize=max(1.5,.62*uTam/gl_Position.w);}`,
-    `varying vec3 vP;void main(){if(length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(acabar(uTexto,vP),1.);}`));
+    `varying vec3 vP;void main(){if(length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(acabar(uClaro,vP),1.);}`));
   const br = [-15.8, -47.9], arcos = [[38.7, -9.1], [40.7, -74], [51.5, 0], [35.7, 139.7], [-33.9, 18.4], [19.4, -99.1], [28.6, 77.2], [-33.9, 151.2], [52.5, 13.4], [37.8, -122.4], [6.5, 3.4], [-34.6, -58.4]].map(c => {
     const a = naEsfera(...br), b = naEsfera(...c), d = a.distanceTo(b), h = RAIO + d * .32, pts = [];
     const ang = a.angleTo(b), A = a.clone().normalize(), B = b.clone().normalize();
@@ -184,39 +185,61 @@ const naEsfera = (lat, lon, r = RAIO) => { const a = lat * Math.PI / 180, b = lo
   globo.traverse(o => o.frustumCulled = false);
 }
 
-/* ---------- partículas que acompanham a câmera ---------- */
+/* ---------- chuva de código: colunas de letras que caem em volta da câmera ---------- */
 {
-  const p = new Float32Array(700 * 3).map(() => acaso() * 44), g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
-  const m = new T.Points(g, material(`varying float vD;void main(){vec3 q=position;q.y+=uT*.5;q.x+=sin(uT*.3+position.z)*.8;q=mod(q-cameraPosition+22.,44.)-22.+cameraPosition;
-    vec4 v=viewMatrix*vec4(q,1.);vD=length(v.xyz);gl_Position=projectionMatrix*v;gl_PointSize=min(9.,.07*uTam/-v.z);}`,
-  `varying float vD;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(uTexto,.75*smoothstep(22.,8.,vD)*smoothstep(.6,3.,vD));}`, { transparent: true, depthWrite: false }));
+  const SINAIS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜ0123456789<>{}=+*:;$#', L = 64;
+  const tela = document.createElement('canvas'); tela.width = tela.height = 512;
+  const letras = new T.CanvasTexture(tela); letras.flipY = false; U.uLetras.value = letras;
+  const desenhar = () => { const x = tela.getContext('2d'); x.clearRect(0, 0, 512, 512); x.font = '52px DotGothic16,"IBM Plex Mono",monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.strokeStyle = '#000'; x.lineWidth = 7; x.lineJoin = 'round';
+    for (let i = 0; i < L; i++) { x.save(); x.translate(i % 8 * 64 + 32, (i >> 3) * 64 + 34); if (i < 44) x.scale(-1, 1); x.strokeText(SINAIS[i % SINAIS.length], 0, 0); x.fillText(SINAIS[i % SINAIS.length], 0, 0); x.restore(); } letras.needsUpdate = true; };
+  desenhar(); document.fonts.load('52px DotGothic16', SINAIS).then(desenhar, () => {});
+  const COL = innerWidth < 760 ? 170 : 300, TAM = 18, p = [], s = [];
+  for (let i = 0; i < COL; i++) { const x = acaso() * 52, y = acaso() * 40, z = acaso() * 52, v = acaso(); for (let k = 0; k < TAM; k++) { p.push(x, y, z); s.push(k, v); } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('s', new T.Float32BufferAttribute(s, 2));
+  const m = new T.Points(g, material(`attribute vec2 s;varying float vA,vI,vK;void main(){float passo=.62,v=3.+s.y*6.;
+    vec3 q=position;q.xz=mod(q.xz-cameraPosition.xz+26.,52.)-26.+cameraPosition.xz;
+    float cabeca=mod(position.y-uT*v-cameraPosition.y+20.,40.)-20.+cameraPosition.y;q.y=floor(cabeca/passo)*passo+s.x*passo;
+    vec4 w=viewMatrix*vec4(q,1.);float d=length(w.xyz);vK=s.x;vA=pow(1.-s.x/18.,1.4)*smoothstep(4.,9.,d)*smoothstep(26.,15.,d)*(1.-uLinha);
+    vI=floor(acaso(vec2(floor(q.y/passo)*.17+s.y,floor(uT*(1.+s.y*3.)+s.x*.37)*.031))*63.99);
+    gl_Position=projectionMatrix*w;gl_PointSize=min(44.,.66*uTam/-w.z);if(vA<.01)gl_Position=vec4(2.,2.,2.,1.);}`,
+  `uniform sampler2D uLetras;uniform vec3 uChuva,uSombra;varying float vA,vI,vK;void main(){vec2 c=vec2(mod(vI,8.),floor(vI/8.));vec4 l=texture2D(uLetras,(c+gl_PointCoord)/8.);float a=l.a;
+    if(a<.05)discard;gl_FragColor=vec4(mix(uSombra,vK<.5?uClaro:uChuva,l.r),min(1.,a*vA*mix(.6,1.7,l.r)));}`, { transparent: true, depthWrite: false }));
   m.frustumCulled = false; m.renderOrder = 2; cena.add(m);
 }
 
 /* ---------- caminho da câmera ---------- */
+// a cor de cada trecho: fundo e face pintam o cenário, neon e claro pintam luzes, linhas e a chuva de código
 const TOM = {
-  vermelho: { fundo: cor(0xd92b12), tinta: cor(0x160403), texto: cor(0xffffff), nevoa: .0175, linha: 0 },
-  azul: { fundo: cor(0x1f3ff2), tinta: cor(0x050d3d), texto: cor(0xffffff), nevoa: .0082, linha: 0 },
-  preto: { fundo: cor(0x0e0f13), tinta: cor(0x0e0f13), texto: cor(0xffffff), nevoa: .0023, linha: 1 },
-  amarelo: { fundo: cor(0xffd21f), tinta: cor(0x17130a), texto: cor(0x17130a), nevoa: .0028, linha: 0 },
+  amarelo: { fundo: cor(0xffc815), tinta: cor(0x442600), face: cor(0xffd21f), chuva: cor(0xffe226), neon: cor(0xffe45c), claro: cor(0xfffbe3), nevoa: .0165, linha: 0 },
+  verde: { fundo: cor(0x0c9a43), tinta: cor(0x03210e), face: cor(0x0c9a43), chuva: cor(0x4dff85), neon: cor(0x7dffa6), claro: cor(0xf0fff4), nevoa: .0080, linha: 0 },
+  preto: { fundo: cor(0x0e0f13), tinta: cor(0x0e0f13), face: cor(0x0e0f13), chuva: cor(0xffffff), neon: cor(0xffffff), claro: cor(0xffffff), nevoa: .0023, linha: 1 },
+  azul: { fundo: cor(0x1f3ff2), tinta: cor(0x050d3d), face: cor(0x1f3ff2), chuva: cor(0x86c5ff), neon: cor(0x9db8ff), claro: cor(0xffffff), nevoa: .0028, linha: 0 },
 };
-const proj = document.querySelectorAll('#lista-projetos .etapa'), traj = document.querySelectorAll('#lista-trajetoria .etapa');
+for (const n in TOM) { TOM[n].nome = n; TOM[n].sombra = n === 'amarelo' ? cor(0x2a1700) : TOM[n].tinta; }
+const proj = document.querySelectorAll('#lista-sistema .etapa,#lista-projetos .etapa'), traj = document.querySelectorAll('#lista-trajetoria .marco'), com = document.querySelectorAll('#pagina-comercio>*');
 // [elemento, fração da altura no centro da tela, posição, olhar, tom, (posição e olhar em tela estreita)]
-const CAMINHO = [
-  [$('inicio'), .5, [0, 2.6, 13], [0, 4.1, -30], 'vermelho'],
-  [document.querySelector('.abre'), .5, [0, 5.6, -8], [0, 3.4, -50], 'vermelho'],
-  ...[...proj].map((e, i) => { const l = i % 2 ? 1 : -1, z = -24 - i * 27; return [e, .5, [l * -1.6, 3 + i * .5, z], [l * (innerWidth < 760 ? 1 : 9), 3.2, z - 22], 'vermelho']; }),
-  [$('linguagens'), -.42, [0, 4, -108], [0, 3, -160], 'vermelho'],
-  [$('linguagens'), 0, [0, 26, -136], [-12, 0, -190], 'azul'],
-  [$('linguagens'), .95, [16, 30, -150], [-14, 0, -214], 'azul'],
-  [$('trajetoria'), 0, [0, 9, -152], [0, 3, -200], 'azul'],
-  ...[...traj].map((e, i) => [e, .5, [(i % 2 ? 1 : -1) * 1.5, 3.4, -172 - i * 24], [(i % 2 ? 2 : -2), 2.6, -215 - i * 22], 'azul']),
-  [$('dentro'), -.45, [40, 46, -262], [0, 0, -190], 'azul'],
+const CAMINHO_CASA = [
+  [$('inicio'), .5, [0, 2.6, 13], [0, 4.1, -30], 'amarelo'],
+  [document.querySelector('.abre'), .5, [0, 5.6, -8], [0, 3.4, -50], 'amarelo'],
+  ...[...proj].map((e, i) => { const l = i % 2 ? 1 : -1, z = -24 - i * 63 / Math.max(1, proj.length - 1); return [e, .5, [l * -1.6, 3 + i * .5, z], [l * (innerWidth < 760 ? 1 : 9), 3.2, z - 22], 'amarelo']; }),
+  [$('linguagens'), -.42, [0, 4, -108], [0, 3, -160], 'amarelo'],
+  [$('linguagens'), 0, [0, 26, -136], [-12, 0, -190], 'verde'],
+  [$('linguagens'), .95, [16, 30, -150], [-14, 0, -214], 'verde'],
+  [$('trajetoria'), 0, [0, 9, -152], [0, 3, -200], 'verde'],
+  ...[...traj].map((e, i) => [e, .5, [(i % 2 ? 1 : -1) * 1.5, 3.4, -166 - i * 40 / Math.max(1, traj.length - 1)], [(i % 2 ? 5 : 8), 2.6, -209 - i * 36 / Math.max(1, traj.length - 1)], 'verde']),
+  [$('comercio'), .5, [-22, 21, -226], [16, 0, -184], 'verde'],
+  [$('dentro'), -.45, [40, 46, -262], [0, 0, -190], 'verde'],
   [$('dentro'), .35, [92, 88, 40], [-48, 0, -96], 'preto', [120, 150, 90], [0, -34, -120]],
   [$('dentro'), .97, [84, 78, 10], [-44, 0, -114], 'preto', [110, 130, 60], [0, -30, -130]],
   [$('contato'), -.55, [10, 40, -300], [0, 0, -470], 'preto'],
-  [$('contato'), .5, [-6, 8, -384], [-35, 0, -480], 'amarelo', [0, 6, -300], [0, -40, -480]],
+  [$('contato'), .5, [-6, 8, -384], [-35, 0, -480], 'azul', [0, 6, -300], [0, -40, -480]],
 ];
+// página do comércio: sobrevoa a cidade de circuitos e termina no globo
+const CAMINHO_COMERCIO = [
+  [[0, 20, -132], [-16, 0, -196], 'verde'], [[-26, 30, -150], [8, 0, -205], 'verde'], [[-4, 7, -160], [-22, 3, -205], 'verde'], [[2, 6, -182], [-16, 4, -226], 'verde'],
+  [[14, 17, -208], [-14, 0, -262], 'verde'], [[34, 34, -236], [-8, 0, -190], 'verde'], [[30, 44, -300], [0, 0, -440], 'verde'], [[4, 14, -388], [-32, 0, -480], 'azul', [0, 6, -300], [0, -30, -480]],
+  [[24, 18, -396], [-14, 0, -480], 'azul', [0, 6, -300], [0, -30, -480]], [[-6, 8, -384], [-35, 0, -480], 'azul', [0, 6, -300], [0, -40, -480]],
+].map((c, i) => [com[i], .5, ...c]);
 let chaves = [], alturaDoc = 0;
 const medir = () => {
   const w = innerWidth, h = innerHeight; alturaDoc = document.documentElement.scrollHeight;
@@ -224,7 +247,7 @@ const medir = () => {
   cam.userData.fov = estreito ? 66 : 52;
   R.setPixelRatio(dpr); R.setSize(w, R.domElement.clientHeight || h, false); cam.aspect = w / (R.domElement.clientHeight || h);
   let ant = -1;
-  chaves = CAMINHO.map(([e, f, p, o, t, pe, oe]) => { const b = e.getBoundingClientRect(); let y = b.top + scrollY + b.height * f - h / 2; y = Math.max(ant + 1, Math.min(y, alturaDoc - h)); ant = y; return { y, p: V(...(estreito && pe || p)), o: V(...(estreito && oe || o)), t: TOM[t] }; });
+  chaves = ($('casa').hidden ? CAMINHO_COMERCIO : CAMINHO_CASA).map(([e, f, p, o, t, pe, oe]) => { const b = e.getBoundingClientRect(); let y = b.top + scrollY + b.height * f - h / 2; y = Math.max(ant + 1, Math.min(y, alturaDoc - h)); ant = y; return { y, p: V(...(estreito && pe || p)), o: V(...(estreito && oe || o)), t: TOM[t] }; });
 };
 const curva = (k, a, b, c, d, u) => { const u2 = u * u, u3 = u2 * u; const f = (p, q, r, s) => .5 * (2 * q + (r - p) * u + (2 * p - 5 * q + 4 * r - s) * u2 + (3 * q - p - 3 * r + s) * u3); return k.set(f(a.x, b.x, c.x, d.x), f(a.y, b.y, c.y, d.y), f(a.z, b.z, c.z, d.z)); };
 const pos = V(0, 0, 0), olho = V(0, 0, 0);
@@ -235,7 +258,8 @@ const situar = y => {
   const a = chaves[i], b = chaves[i + 1], z = chaves[i - 1] || a, d = chaves[i + 2] || b, u = Math.min(1, Math.max(0, (y - a.y) / (b.y - a.y)));
   curva(pos, z.p, a.p, b.p, d.p, u); curva(olho, z.o, a.o, b.o, d.o, u);
   const s = T.MathUtils.smoothstep(u, .15, .85);
-  U.uFundo.value.lerpColors(a.t.fundo, b.t.fundo, s); U.uTinta.value.lerpColors(a.t.tinta, b.t.tinta, s); U.uTexto.value.lerpColors(a.t.texto, b.t.texto, s);
+  U.uFundo.value.lerpColors(a.t.fundo, b.t.fundo, s); U.uTinta.value.lerpColors(a.t.tinta, b.t.tinta, s); U.uFace.value.lerpColors(a.t.face, b.t.face, s); U.uNeon.value.lerpColors(a.t.neon, b.t.neon, s); U.uChuva.value.lerpColors(a.t.chuva, b.t.chuva, s); U.uSombra.value.lerpColors(a.t.sombra, b.t.sombra, s); U.uClaro.value.lerpColors(a.t.claro, b.t.claro, s);
+  const tom = (s < .5 ? a : b).t.nome; if (document.documentElement.dataset.tom !== tom) document.documentElement.dataset.tom = tom; // menu e mouse seguem a cor do trecho
   U.uTinta.value.lerp(ARGILA, linhaExtra * T.MathUtils.lerp(a.t.linha, b.t.linha, s)); // maquete sólida: cor clara
   U.uNevoa.value = Math.exp(T.MathUtils.lerp(Math.log(a.t.nevoa), Math.log(b.t.nevoa), s));
   U.uLinha.value = T.MathUtils.lerp(a.t.linha, b.t.linha, s) * (1 - linhaExtra);
@@ -324,6 +348,6 @@ const quadro = agora => {
     quadros = soma = 0;
   }
 };
-addEventListener('resize', medir); medir(); requestAnimationFrame(quadro);
+addEventListener('resize', medir); addEventListener('trocou', () => { medir(); y = scrollY; vel = 0; }); medir(); requestAnimationFrame(quadro);
 }
 }

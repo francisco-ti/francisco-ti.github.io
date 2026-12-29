@@ -1,39 +1,37 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="icone.svg" sizes="any" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icone-180.png">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portfólio do Francisco</title>
-<meta name="claude:search" content="Portfólio pessoal de um profissional de TI, em português, ainda com espaços de exemplo para preencher. A rolagem conduz uma câmera por um mundo 3D: corredor de servidores vermelho, placa de circuito azul, maquete em linhas e um globo amarelo. Tem menu fixo, projetos, linguagens, trajetória, contato e um editor que deforma o mundo com código ao vivo.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="stylesheet" href="estilo.css">
-</head><body>
-<canvas id="cena" aria-hidden="true"></canvas>
-<nav class="menu" aria-label="Principal">
-  <a href="#inicio">Francisco</a>
-  <ul id="topicos">
-    <li><a href="#projetos">Projetos</a></li>
-    <li><a href="#linguagens">Linguagens</a></li>
-    <li><a href="#trajetoria">Trajetória</a></li>
-    <li><a href="#dentro">Por dentro</a></li>
-    <li><a href="#contato">Contato</a></li>
-    <li class="marca" aria-hidden="true"></li>
-  </ul>
-  <span class="andamento" aria-hidden="true"></span>
-</nav>
-<main>
-  <header class="capa" id="inicio">
-    <h1>Francisco</h1>
-    <div><p>Profissional de TI. Role a página para entrar no servidor. Clique no cenário para enviar um pulso.</p>
-    <a class="botao" href="#projetos">Ver projetos</a></div>
-  </header>
-  <section id="projetos"><div class="abre"><h2>Projetos</h2></div><div id="lista-projetos"></div></section>
-  <section id="linguagens"><h2>Linguagens e ferramentas</h2><ul class="idiomas" id="lista-linguagens"></ul></section>
-  <section id="trajetoria"><h2>Trajetória</h2><div id="lista-trajetoria"></div></section>
+<title>Softway Sistemas, de Francisco Borges</title>
+<meta name="description" content="Sistemas para lojas, distribuidoras, prestadores de serviços e pequenos fabricantes, em Araçatuba. Conheça o trabalho de Francisco Borges e peça uma demonstração.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icone-32.png" sizes="32x32" type="image/png"><link rel="icon" href="icone.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DotGothic16&family=IBM+Plex+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<canvas id="cena" aria-hidden="true"></canvas><canvas id="rastro" aria-hidden="true"></canvas>
+<nav class="menu" aria-label="Principal"><a href="#inicio">Softway</a><ul id="topicos">
+<li><a href="#sistema">Sistema</a></li><li><a href="#projetos">Projeto</a></li><li><a href="#linguagens">Linguagens</a></li><li><a href="#trajetoria">Trajetória</a></li><li><a href="#comercio">Site para comércio</a></li><li><a href="#dentro">Por dentro</a></li><li><a href="#contato">Contato</a></li></ul><span class="andamento" aria-hidden="true"></span></nav>
+
+<main id="casa">
+<header class="capa" id="inicio">
+  <h1 class="decifra duas">Softway Sistemas</h1>
+  <p>Tecnologia à disposição de todos. Sistemas para empresas, feitos em Araçatuba por Francisco Augusto Alves Borges, que trabalha com TI desde 2000.</p>
+  <div class="acoes"><a class="botao" data-zap href="#contato">Pedir uma demonstração</a><a class="volta" href="#sistema">Conhecer o sistema</a></div>
+</header>
+<section id="sistema"><div class="abre"><h2 class="decifra">O sistema</h2></div><div id="lista-sistema"></div></section>
+<section id="projetos"><div class="abre"><h2 class="decifra">Projeto em destaque</h2></div><div id="lista-projetos"></div></section>
+<section id="linguagens"><h2 class="decifra">Linguagens e ferramentas</h2><ul class="idiomas" id="lista-linguagens"></ul></section>
+<section id="trajetoria"><h2 class="decifra">Trajetória</h2><div class="linha" id="lista-trajetoria"><svg aria-hidden="true"><path class="trilho"/><path class="fita"/></svg></div></section>
+<section id="comercio"><h2 class="decifra">Site para comércio</h2>
+  <div class="folha">
+    <p class="grande">O cliente pesquisa antes de sair de casa, more ele em Araçatuba, Birigui ou Guararapes. Um site responde às dúvidas dele a qualquer hora e mostra que vale a viagem.</p>
+    <dl class="numeros">
+      <div><dd>93%</dd><dt>dos consumidores brasileiros usam canais digitais para pesquisar produtos antes de comprar <a href="#fontes">(CNDL/SPC Brasil, 2026)</a></dt></div>
+      <div><dd>433 mil</dd><dt>pessoas moram em Araçatuba e nas cidades a até 40 km <a href="#fontes">(IBGE, 2026)</a></dt></div>
+    </dl>
+    <a class="botao" href="#site-para-comercio">Ver a página completa</a>
+  </div></section>
   <section id="dentro"><div class="oficina">
-    <h2>Este site por dentro</h2>
+    <h2 class="decifra">Este site por dentro</h2>
     <p>Este é o mundo que você acabou de atravessar, visto de fora. Não há vídeo nem modelo 3D pronto: a geometria nasce em JavaScript, com Three.js, e os shaders rodam na sua placa de vídeo. Só o contorno dos continentes vem de um mapa público. Mude a função abaixo e ele se deforma na hora.</p>
     <div class="editor">
       <label for="codigo">vec3 mundo(vec3 p, float t)</label>
@@ -49,8 +47,78 @@
     </dl>
     <div class="grupo"><button id="solido" aria-pressed="false">Ver sólido</button><button id="pausa" aria-pressed="false">Pausar movimento</button></div>
   </div></section>
-  <section id="contato"><h2>Contato</h2><ul id="lista-contato"></ul></section>
+<section id="contato"><h2 class="decifra">Contato</h2><p class="grande chamada">Conte como a sua empresa trabalha hoje e veja o sistema funcionando em uma demonstração.</p><a class="botao" data-zap href="#contato">Chamar no WhatsApp</a><ul id="lista-contato"></ul></section>
 </main>
-<script src="conteudo.js"></script><script src="pagina.js"></script>
-<script src="three.min.js"></script><script src="terra.js"></script><script src="cena.js"></script>
+
+<main id="pagina-comercio" hidden>
+<header class="capa" id="site-para-comercio">
+  <h1 class="decifra menor">O que um site faz por um comércio de Araçatuba</h1>
+  <p>Ele leva a sua loja até quem mora do outro lado da cidade ou na cidade vizinha. Aqui estão os dados da região, um exemplo para montar e uma conta para fazer com os seus números.</p>
+  <div class="acoes"><a class="botao" href="#montar">Montar um exemplo</a><a class="volta" href="#comercio">Voltar ao site</a></div>
+</header>
+
+<section class="larga" id="regiao"><h2>A vitrine alcança a rua. O site alcança a região.</h2><div class="folha">
+  <div class="dupla"><div class="mapa" id="mapa"></div>
+  <div class="alcance"><label for="raio">Aumente a distância e veja quem poderia encontrar a sua loja</label><input type="range" id="raio" min="0" max="100" step="5" value="40">
+  <div id="alcance" aria-live="polite"></div>
+  <p>São pessoas que moram por perto, não clientes garantidos. Mas quem vem de outra cidade tem um motivo a mais para conferir antes se a loja está aberta, se tem o produto e quanto custa.</p>
+  <p class="nota">IBGE, população estimada em 2026. Distância em linha reta entre as sedes dos municípios. <a href="#fontes">Ver fontes</a></p></div></div></div></section>
+
+<section><h2>Quem chega de fora precisa achar você</h2><div class="folha">
+  <p class="grande">Só o Calçadão tem mais de 170 lojas, e o Multi Shop tem outras 55. Quem não conhece a cidade precisa de ajuda para escolher onde entrar.</p>
+  <figure><figcaption>De onde vêm os visitantes de Araçatuba</figcaption><div class="barras" data-max="50" data-v="Mais de 100 km, no estado:41|Até 100 km:30:1|Outros estados:20|Capital, Grande São Paulo e litoral:8|Outros países:1"></div></figure>
+  <p>Na mesma pesquisa, 67% já conheciam a cidade, e só 1% disse ter se informado sobre a viagem pela internet. O próprio estudo levanta a hipótese de faltar informação online sobre Araçatuba. Para um comércio, isso pode ser um espaço a ocupar.</p>
+  <p class="nota">Lojas: Prefeitura de Araçatuba, 2025. Visitantes: Estudo de Demanda Turística 2024, com 430 entrevistas em hotéis, eventos, restaurantes, rodoviária, Shopping Praça Nova e Calçadão. <a href="#fontes">Ver fontes</a></p></div></section>
+
+<section><h2>O cliente pesquisa antes de comprar</h2><div class="folha">
+  <p class="grande"><b>93%</b> dos consumidores brasileiros recorrem a canais digitais para pesquisar produtos antes da compra. Sites de lojas aparecem quase empatados com o Google.</p>
+  <figure><figcaption>Onde o consumidor busca informações sobre produtos</figcaption><div class="barras" data-max="35" data-v="Buscadores, como o Google:29:1|Sites de lojas:27:1|Redes sociais:23"></div>
+  <p class="nota">CNDL, SPC Brasil e Offerwise, 2026. Não inclui alimentos e bebidas. <a href="#fontes">Ver fontes</a></p></figure></div></section>
+
+<section><h2>Muita empresa pequena ainda está fora</h2><div class="folha">
+  <div class="lojas" id="lojas" role="img" aria-label="Dez lojas desenhadas: cinco têm site e cinco não têm"></div>
+  <p class="grande">A cada 10 pequenas empresas brasileiras, cerca de 5 têm site. Essa proporção quase não muda desde 2017.</p>
+  <p>Para quem está começando, isso pode ser uma vantagem: talvez o seu concorrente ainda não tenha um lugar próprio na internet.</p>
+  <p class="nota">Cetic.br, TIC Empresas 2025. Dado do Brasil, porque não há número só de Araçatuba. Empresas de 10 a 49 pessoas com acesso à internet. Negócios menores não entram na pesquisa. <a href="#fontes">Ver fontes</a></p></div></section>
+
+<section><h2>O site ajuda na reputação</h2><div class="folha">
+  <p class="grande">Quem lê uma boa avaliação costuma ir ao site conferir. E, ao chegar lá, repara primeiro na aparência.</p>
+  <figure><figcaption>O que as pessoas fazem depois de ler avaliações positivas</figcaption><div class="barras" data-max="60" data-v="Visitam o site da empresa:54:1|Leem mais avaliações:37|Vão até o local:31|Olham as redes sociais:24|Entram em contato:20"></div>
+  <p class="nota">BrightLocal, 2026, com 1.002 adultos dos Estados Unidos. Era possível marcar mais de uma resposta. <a href="#fontes">Ver fontes</a></p></figure>
+  <figure><figcaption>O que mais citam ao julgar se um site é confiável</figcaption><div class="barras" data-max="50" data-v="Aparência do site:46.1:1|Organização das informações:28.5|Foco do conteúdo:25.1|Utilidade das informações:14.8|Precisão das informações:14.3"></div>
+  <p class="nota">Universidade Stanford, 2002, sobre 2.440 comentários. O estudo é antigo, mas segue como referência no assunto. Mostramos cinco dos 18 itens. <a href="#fontes">Ver fontes</a></p></figure></div></section>
+
+<section id="montar" class="larga"><h2>Monte o site de um comércio</h2><div class="folha">
+  <p class="grande">Escolha o tipo de negócio e marque o que o site vai mostrar. Cada informação responde a uma dúvida que o cliente teria antes de comprar.</p>
+  <div class="tipos" id="tipos" role="group" aria-label="Tipo de comércio"></div>
+  <div class="dupla"><div><div class="itens" id="itens"></div></div>
+  <div><p class="placar" id="placar" aria-live="polite"></p><div class="previa" id="previa"></div><p class="nota">Comércio e textos fictícios, só para demonstração.</p></div></div></div></section>
+
+<section id="conta"><h2>Faça a conta com os seus números</h2><div class="folha">
+  <p>Mude os valores e veja quanto o site pode movimentar por mês. Os valores iniciais são um exemplo, não uma previsão.</p>
+  <div class="campos" id="campos"></div>
+  <div class="funil" id="funil" aria-live="polite"></div></div></section>
+
+<section><h2>O que faz um site funcionar</h2><div class="folha">
+  <figure><figcaption>Quanto aumenta a chance de o visitante desistir, em relação a uma página que abre em 1 segundo</figcaption><div class="barras" data-max="135" data-mais="+" data-v="Abre em 3 segundos:32|Em 5 segundos:90|Em 6 segundos:106|Em 10 segundos:123:1"></div>
+  <p class="nota">Google e SOASTA, 2017, em celulares. <a href="#fontes">Ver fontes</a></p></figure>
+  <ul class="pontos"><li><b>Abrir rápido no celular.</b> Fotos leves e páginas simples.</li><li><b>Manter tudo atualizado.</b> Horário ou telefone errado afasta o cliente.</li><li><b>Ter um próximo passo claro.</b> Um botão de WhatsApp, de reserva ou de orçamento sempre à vista.</li><li><b>Trabalhar junto com as redes.</b> A rede social chama a atenção, e o site guarda as informações completas em um endereço que é seu.</li></ul>
+  <p>Um site não garante vendas sozinho. As pesquisas mostram como o cliente se comporta, mas não medem quanto cada site vende. O resultado depende também do preço, do atendimento e de o cliente conseguir encontrar a página.</p></div></section>
+
+<section><h2>Tem um comércio em Araçatuba ou na região?</h2><div class="folha">
+  <p class="grande">Conte o que você vende e quais perguntas os clientes mais fazem. É por aí que um bom site começa.</p>
+  <div class="acoes"><a class="botao" href="#contato">Falar com o Francisco</a><a class="volta" href="#comercio">Voltar ao site</a></div></div>
+  <div class="folha fontes" id="fontes"><h3>Fontes</h3><ul>
+  <li><a href="https://ftp.ibge.gov.br/Estimativas_de_Populacao/Estimativas_2026/">IBGE: Estimativas da População 2026</a></li>
+  <li><a href="https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/cadastro_de_localidades_selecionadas_2010/">IBGE: Cadastro de Localidades, usado nas distâncias</a></li>
+  <li><a href="https://www.aracatuba.sp.gov.br/noticias/calcadao-de-aracatuba-e-tema-de-reuniao-entre-prefeitura-e-entidades-do-comercio">Prefeitura de Araçatuba: lojas do Calçadão e do Multi Shop (2025)</a></li>
+  <li><a href="https://aracatuba.sp.gov.br/turismo/controle/arquivo/20241211141952_estudo-de-demanda-turistica.pdf">Prefeitura de Araçatuba: Estudo de Demanda Turística (2024)</a></li>
+  <li><a href="https://cndl.org.br/varejosa/antes-de-comprar-93-pesquisam-produtos-nos-canais-digitais-onde-comeca-a-decisao-do-consumidor/">CNDL, SPC Brasil e Offerwise: Multicanal e IA, a nova jornada do consumidor digital (dezembro de 2026)</a></li>
+  <li><a href="https://cetic.br/media/docs/publicacoes/2/pt-br/20260831091311/TIC_EMPRESAS_2025_PT_LIVRO.pdf">Cetic.br e NIC.br: TIC Empresas 2025</a></li>
+  <li><a href="https://www.brightlocal.com/Research/Local-Consumer-Review-Survey/">BrightLocal: Local Consumer Review Survey 2026</a></li>
+  <li><a href="https://advocacy.consumerreports.org/wp-content/uploads/2013/05/stanfordPTL.pdf">Universidade Stanford: How Do People Evaluate a Web Site’s Credibility? (2002)</a></li>
+  <li><a href="https://www.thinkwithgoogle.com/_qs/documents/57/mobile-page-speed-new-industry-benchmarks.pdf">Google e SOASTA: velocidade de páginas no celular (2017)</a></li></ul></div></section>
+</main>
+<div class="troca" aria-hidden="true"></div>
+<script src="conteudo.js"></script><script src="pagina.js"></script><script src="sistema.js"></script><script src="regiao.js"></script><script src="comercio.js"></script><script src="three.min.js"></script><script src="terra.js"></script><script src="cena.js"></script>
 </body></html>
